@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Макеты страниц — АВИ Кэпитал</title>
+<style>
+@font-face{font-family:"Cera Pro";src:local("Cera Pro")} 
+:root{--ink:#191a1c;--muted:#6d7075;--line:#e6e5e2;--paper:#f7f6f3;--white:#fff;--gold:#b99655;--gold2:#d8c08f;--dark:#202124;--dark2:#2b2c2e;--soft:#efede8;--green:#657a6b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#e9e8e5;color:var(--ink);font:16px/1.55 "Cera Pro",Arial,sans-serif}
+a{color:inherit;text-decoration:none}.shell{max-width:1240px;margin:0 auto;background:#fff;box-shadow:0 12px 50px #00000012}
+.topbar{height:36px;background:#202124;color:#d9d9d9;font-size:11px;display:flex;align-items:center;justify-content:space-between;padding:0 5.2%}
+.header{height:88px;padding:0 5.2%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);gap:24px}
+.logo{font-size:25px;font-weight:700;letter-spacing:-1.5px;white-space:nowrap}.logo span{color:var(--gold)}
+.nav{display:flex;gap:26px;font-size:13px;color:#444}.nav a:hover{color:var(--gold)}
+.phone{font-weight:600;font-size:14px;white-space:nowrap}.phone small{display:block;color:var(--muted);font-size:10px;font-weight:400;text-align:right}
+.page{padding:0 5.2%}.crumbs{padding:23px 0 15px;color:#8a8a88;font-size:11px}.crumbs b{color:#454545;font-weight:500}
+.hero{background:var(--dark);color:white;margin:0 -5.8%;padding:55px 5.8% 48px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:420px;height:420px;border:1px solid #b9965540;border-radius:50%;right:-110px;top:-180px;box-shadow:0 0 0 45px #b9965510,0 0 0 90px #b9965508}
+.eyebrow{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--gold2);margin-bottom:18px}
+h1{font-size:clamp(34px,4vw,53px);line-height:1.12;letter-spacing:-1.6px;max-width:760px;margin:0 0 20px;font-weight:600}
+.hero p{font-size:16px;line-height:1.65;color:#d7d7d5;max-width:760px;margin:0 0 28px}
+.actions{display:flex;gap:12px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 20px;border:1px solid var(--gold);font-size:12px;font-weight:600;letter-spacing:.2px;min-height:46px}.btn.gold{background:var(--gold);color:#171717}.btn.outline{color:#fff;border-color:#777}.btn.light{color:#222;background:#fff;border-color:#fff}
+.trust{display:grid;grid-template-columns:repeat(4,1fr);background:#292a2c;border-top:1px solid #ffffff20;margin-top:38px;position:relative;z-index:1}
+.trust div{padding:18px 16px;border-right:1px solid #ffffff1a}.trust strong{display:block;color:var(--gold2);font-size:19px;font-weight:600}.trust span{font-size:10px;color:#c5c5c3}
+.section{padding:58px 0;border-bottom:1px solid var(--line)}.section-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:26px}
+h2{font-size:30px;line-height:1.2;letter-spacing:-.7px;margin:0;font-weight:600}.lead{max-width:490px;color:var(--muted);font-size:13px;margin:0}
+.kicker{font-size:10px;text-transform:uppercase;letter-spacing:1.8px;color:var(--gold);margin-bottom:12px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card{padding:24px;background:var(--paper);border:1px solid #eeece7;min-height:170px}.card .num{font-size:11px;color:var(--gold);letter-spacing:1px;margin-bottom:20px}.card h3{font-size:17px;margin:0 0 9px;font-weight:600}.card p{font-size:12px;color:var(--muted);margin:0;line-height:1.6}
+.task-list{border-top:1px solid var(--line)}.task{display:grid;grid-template-columns:52px 1fr 30px;gap:18px;padding:20px 4px;border-bottom:1px solid var(--line);align-items:start}.task .n{color:var(--gold);font-size:12px;padding-top:3px}.task h3{font-size:16px;margin:0 0 5px}.task p{margin:0;color:var(--muted);font-size:12px;max-width:760px}.arrow{color:var(--gold);font-size:21px}
+.table-wrap{overflow:auto;border:1px solid var(--line)}table{width:100%;border-collapse:collapse;min-width:650px;font-size:12px}th{text-align:left;background:var(--dark);color:#fff;font-weight:500;padding:15px 17px}td{padding:15px 17px;border-bottom:1px solid var(--line);vertical-align:top}tr:last-child td{border-bottom:0}td:first-child{font-weight:600;width:25%}td span{color:var(--muted)}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:0;border:1px solid var(--line)}.step{padding:20px 15px;border-right:1px solid var(--line);min-height:175px}.step:last-child{border:0}.step b{font-size:23px;color:var(--gold);font-weight:500}.step h3{font-size:13px;margin:14px 0 7px}.step p{font-size:11px;color:var(--muted);margin:0}
+.quote{background:var(--soft);padding:30px 34px;display:grid;grid-template-columns:5px 1fr;gap:24px}.quote:before{content:"";background:var(--gold)}.quote blockquote{margin:0;font-size:19px;line-height:1.5}.quote cite{display:block;font-style:normal;color:var(--muted);font-size:11px;margin-top:16px}
+.why{display:grid;grid-template-columns:1fr 1fr;gap:12px}.why div{padding:18px 20px;border:1px solid var(--line);display:flex;gap:14px;font-size:13px}.check{color:var(--gold);font-size:18px}
+.tariff{background:var(--dark);color:#fff;padding:30px;display:flex;justify-content:space-between;align-items:center;gap:25px}.tariff p{color:#c6c6c4;font-size:12px;margin:7px 0 0}.tariff h3{font-size:21px;margin:0}
+.faq details{border-bottom:1px solid var(--line);padding:17px 0}.faq summary{font-size:14px;font-weight:600;cursor:pointer;list-style:none;display:flex;justify-content:space-between}.faq summary:after{content:"+";color:var(--gold);font-size:20px}.faq details[open] summary:after{content:"−"}.faq p{font-size:12px;color:var(--muted);max-width:800px}
+.contact{background:var(--dark);color:white;padding:36px;display:grid;grid-template-columns:1fr 1fr;gap:35px}.contact h2{font-size:28px}.contact p{color:#c8c8c6;font-size:12px}.form{display:grid;grid-template-columns:1fr 1fr;gap:10px}.form input{background:#ffffff0d;border:1px solid #ffffff35;padding:13px;color:#fff;font:12px inherit;min-width:0}.form input:nth-child(3){grid-column:1/-1}.form button{grid-column:1/-1;border:0;background:var(--gold);padding:14px;font-weight:600}.fine{font-size:9px;color:#aaa;grid-column:1/-1}
+.footer{background:#171819;color:#aaa;padding:25px 5.2%;font-size:10px;display:flex;justify-content:space-between;gap:20px}
+.switcher{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);padding:12px 5.2%;display:flex;gap:8px;align-items:center}.switcher span{font-size:11px;color:#777;margin-right:8px}.switcher button{background:#fff;border:1px solid var(--line);padding:9px 14px;font:12px inherit;cursor:pointer}.switcher button.active{background:var(--dark);color:#fff;border-color:var(--dark)}
+.pageview{display:none}.pageview.active{display:block}
+.personal .hero{background:#242321}.personal .hero:after{right:-70px;top:-160px}
+.personal .trust strong{color:#d8c08f}
+@media(max-width:800px){.nav{display:none}.header{height:70px}.phone{font-size:12px}.trust{grid-template-columns:repeat(2,1fr)}.trust div:nth-child(2){border-right:0}.cards{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr 1fr}.step:nth-child(2n){border-right:0}.step:last-child{grid-column:1/-1}.contact{grid-template-columns:1fr}.section-head{display:block}.lead{margin-top:12px}}
+@media(max-width:520px){.topbar{padding:0 18px}.header{padding:0 18px}.page{padding:0 18px}.hero{margin:0 -18px;padding:38px 18px}.crumbs{font-size:10px}.cards,.why{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.step{border-right:0;border-bottom:1px solid var(--line);min-height:0}.step:last-child{grid-column:auto}.section{padding:40px 0}.section-head{margin-bottom:20px}h2{font-size:25px}.trust div{padding:14px 12px}.trust strong{font-size:17px}.quote{padding:22px}.quote blockquote{font-size:16px}.tariff{display:block}.tariff .btn{margin-top:18px}.contact{padding:25px 18px}.form{grid-template-columns:1fr}.form input:nth-child(3),.form button,.fine{grid-column:auto}.footer{display:block;padding:22px 18px}.footer span{display:block;margin-top:8px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<div class="topbar"><span>Инвестиционная компания</span><span>Для частных и корпоративных клиентов</span></div>
+<header class="header"><div class="logo">АВИ<span>.</span>КЭПИТАЛ</div><nav class="nav"><a href="#">О компании</a><a href="#">Продукты</a><a href="#">Аналитика</a><a href="#">Поддержка</a><a href="#">Контакты</a></nav><div class="phone">+7 (495) 147-76-57<small>Заказать звонок</small></div></header>
+<div class="switcher"><span>Макеты страниц:</span><button class="active" onclick="showPage('corp',this)">Юридическим лицам</button><button onclick="showPage('private',this)">Крупным инвесторам</button></div>
+
+<main id="corp" class="pageview active">
+<div class="page">
+<div class="crumbs">Главная&nbsp; / &nbsp;Корпоративным клиентам&nbsp; / &nbsp;<b>Брокерское обслуживание для юридических лиц</b></div>
+<section class="hero">
+<div class="eyebrow">Корпоративным и институциональным клиентам</div>
+<h1>Брокерское обслуживание для юридических лиц</h1>
+<p>АВИ Кэпитал — независимая инвестиционная компания для юридических лиц и институциональных инвесторов. Биржевые и внебиржевые операции, доступ к рыночной инфраструктуре, сопровождение крупных сделок и индивидуальные условия обслуживания.</p>
+<div class="actions"><a class="btn gold" href="#corp-contact">Обсудить условия</a><a class="btn outline" href="https://avi.capital/brokerskie-uslugi/">Скачать тарифы&nbsp; ↗</a></div>
+<div class="trust">
+<div><strong>76+ млрд ₽</strong><span>Активы клиентов</span></div><div><strong>170 млрд ₽</strong><span>Оборот на Мосбирже в месяц</span></div><div><strong>ruBBB</strong><span>Рейтинг «Эксперт РА», стабильный прогноз</span></div><div><strong>4 лицензии</strong><span>Профессиональная деятельность</span></div>
+</div>
+</section>
+<section class="section"><div class="section-head"><div><div class="kicker">Клиентский профиль</div><h2>Кому подходит обслуживание</h2></div><p class="lead">Подбираем формат взаимодействия с учётом структуры активов, задач казначейства и требований к отчётности.</p></div>
+<div class="cards">
+<div class="card"><div class="num">01 / БИЗНЕС</div><h3>Компании реального сектора</h3><p>Производственные и торговые компании, которым нужно размещать временно свободные средства и управлять финансовыми позициями.</p></div>
+<div class="card"><div class="num">02 / ФИНАНСОВЫЕ ОРГАНИЗАЦИИ</div><h3>Институциональные инвесторы</h3><p>Управляющие компании, НПФ, страховые компании, банки и фонды с требованиями к структуре и ликвидности портфеля.</p></div>
+<div class="card"><div class="num">03 / ПРОФЕССИОНАЛЬНЫЕ УЧАСТНИКИ</div><h3>Брокеры и партнёры</h3><p>Организации, которым нужны субброкерские модели, инфраструктурная поддержка и исполнение отдельных операций.</p></div>
+</div>
+</section>
+<section class="section"><div class="section-head"><div><div class="kicker">Инвестиционные решения</div><h2>Какие задачи решаем</h2></div><p class="lead">От размещения ликвидности до исполнения комплексных биржевых и внебиржевых стратегий.</p></div>
+<div class="task-list">
+<div class="task"><div class="n">01</div><div><h3>Размещение временно свободных средств</h3><p>Подбор инструментов с учётом горизонта, требований к ликвидности и допустимого уровня риска. <a href="https://avi.capital/">Подробнее ↗</a></p></div><div class="arrow">↗</div></div>
+<div class="task"><div class="n">02</div><div><h3>Сделки РЕПО с центральным контрагентом</h3><p>Операции для управления краткосрочной ликвидностью и размещения денежных средств. <a href="https://avi.capital/">Подробнее ↗</a></p></div><div class="arrow">↗</div></div>
+<div class="task"><div class="n">03</div><div><h3>Валютные и процентные инструменты</h3><p>Операции с финансовыми инструментами для управления рыночными рисками и структурирования позиций. <a href="https://avi.capital/hedzhirovanie/">Подробнее ↗</a></p></div><div class="arrow">↗</div></div>
+<div class="task"><div class="n">04</div><div><h3>Субброкерское обслуживание</h3><p>Инфраструктурная модель для профессиональных участников и партнёрских организаций. <a href="https://avi.capital/">Обсудить модель ↗</a></p></div><div class="arrow">↗</div></div>
+<div class="task"><div class="n">05</div><div><h3>Маркет-мейкинг и крупные сделки</h3><p>Обсуждение индивидуальной структуры исполнения, объёмов и параметров операций.</p></div><div class="arrow">↗</div></div>
+</div></section>
+<section class="section"><div class="section-head"><div><div class="kicker">Рыночная инфраструктура</div><h2>Инфраструктура и возможности</h2></div><p class="lead">Возможности и доступные каналы определяются типом инструмента, статусом клиента и параметрами сделки.</p></div>
+<div class="table-wrap"><table><thead><tr><th>Направление</th><th>Возможности</th><th>Что получает клиент</th></tr></thead><tbody>
+<tr><td>Московская биржа</td><td>Фондовый, срочный и валютный рынки</td><td><span>Доступ к биржевым инструментам и торговым операциям.</span></td></tr>
+<tr><td>СПВБ</td><td>Операции на доступных сегментах площадки</td><td><span>Дополнительная инфраструктура для отдельных инструментов и задач.</span></td></tr>
+<tr><td>Внебиржевой рынок</td><td>Согласование параметров и исполнение OTC-сделок</td><td><span>Возможность обсуждать индивидуальную структуру сделки.</span></td></tr>
+<tr><td>Технологические каналы</td><td>Торговые системы и согласованные каналы взаимодействия</td><td><span>Организация доступа с учётом требований клиента.</span></td></tr>
+<tr><td>Контроль операций</td><td>Отчётность, выписки, сверка и личный кабинет</td><td><span>Контроль движения активов и результатов операций.</span></td></tr>
+<tr><td>Автоматизация и ИИ</td><td>Внутренние технологические решения и аналитические инструменты</td><td><span>Поддержка процессов анализа и операционного сопровождения.</span></td></tr>
+</tbody></table></div></section>
+<section class="section"><div class="section-head"><div><div class="kicker">Старт работы</div><h2>Как организовано обслуживание</h2></div><p class="lead">Сначала согласуем задачу и операционную модель, затем настраиваем обслуживание под процессы компании.</p></div>
+<div class="steps"><div class="step"><b>01</b><h3>Обсуждение задачи</h3><p>Определяем цели, инструменты, объёмы и ограничения.</p></div><div class="step"><b>02</b><h3>Согласование условий</h3><p>Подбираем формат обслуживания и тарифную модель.</p></div><div class="step"><b>03</b><h3>Документы и счёт</h3><p>Проходим необходимые процедуры и оформляем договор.</p></div><div class="step"><b>04</b><h3>Подключение</h3><p>Настраиваем доступы, каналы связи и документооборот.</p></div><div class="step"><b>05</b><h3>Сопровождение</h3><p>Исполняем операции и предоставляем отчётность.</p></div></div></section>
+<section class="section"><div class="section-head"><div><div class="kicker">Регуляторная информация</div><h2>Лицензии и подтверждение деятельности</h2></div><p class="lead">Сведения о профессиональной деятельности и раскрываемых документах компании.</p></div>
+<div class="table-wrap"><table><thead><tr><th>Вид деятельности</th><th>Реквизиты</th><th>Документ</th></tr></thead><tbody>
+<tr><td>Брокерская</td><td>№ 045-14216-100000 от 04.06.2024</td><td><a href="https://avi.capital/liczenzii-ooo-avi-capital/">Лицензия ↗</a></td></tr>
+<tr><td>Дилерская</td><td>№ 045-14217-010000 от 04.06.2024</td><td><a href="https://avi.capital/liczenzii-ooo-avi-capital/">Лицензия ↗</a></td></tr>
+<tr><td>Депозитарная</td><td>№ 045-14218-000100 от 04.06.2024</td><td><a href="https://avi.capital/liczenzii-ooo-avi-capital/">Лицензия ↗</a></td></tr>
+<tr><td>Управление ценными бумагами</td><td>№ 045-14302-001000 от 06.08.2026</td><td><a href="https://avi.capital/liczenzii-ooo-avi-capital/">Лицензия ↗</a></td></tr>
+<tr><td>Членство в биржах / сертификаты</td><td>Требует заполнения и подтверждения</td><td>Добавить после проверки документов</td></tr>
+</tbody></table></div>
+<div class="quote" style="margin-top:22px"><blockquote>«Для корпоративного клиента брокерская инфраструктура — это не только доступ к торгам. Ключевое значение имеют качество исполнения, прозрачность контроля и возможность встроить операции в финансовые процессы компании».<cite>Аналитик АВИ Кэпитал · текст для согласования</cite></blockquote></div>
+</section>
+<section class="section"><div class="section-head"><div><div class="kicker">Преимущества</div><h2>Почему АВИ Кэпитал</h2></div><p class="lead">Независимая инвестиционная компания с экспертизой в финансовых инструментах и обслуживании корпоративных клиентов.</p></div>
+<div class="why"><div><span class="check">✦</span>Специализация на финансовых и инвестиционных решениях</div><div><span class="check">✦</span>Опыт работы с крупными объёмами операций</div><div><span class="check">✦</span>Биржевая и внебиржевая инфраструктура</div><div><span class="check">✦</span>Индивидуальное сопровождение и прямой контакт</div><div><span class="check">✦</span>Подтверждённые показатели деятельности и лицензии</div><div><span class="check">✦</span>Технологические решения и аналитическая поддержка</div></div>
+<div style="margin-top:28px"><h3 style="font-size:17px">Банковский брокер и независимая инвестиционная компания</h3><div class="table-wrap"><table><thead><tr><th>Критерий</th><th>Банковский брокер</th><th>Независимая инвесткомпания</th></tr></thead><tbody><tr><td>Модель обслуживания</td><td>Часто встроена в банковскую экосистему</td><td>Специализация на инвестиционных и рыночных задачах</td></tr><tr><td>Настройка условий</td><td>Стандартизированные линейки могут ограничивать гибкость</td><td>Возможность обсуждать индивидуальные параметры</td></tr><tr><td>Сложные операции</td><td>Зависят от продуктовой и инфраструктурной модели банка</td><td>Возможность предметно обсуждать внебиржевые и нестандартные сделки</td></tr><tr><td>Сопровождение</td><td>По модели и регламентам банка</td><td>Персональный контакт и согласованный формат взаимодействия</td></tr></tbody></table></div><p style="font-size:10px;color:#888">Сравнение описывает возможные различия моделей обслуживания; конкретные условия зависят от организации и договора.</p></div>
+</section>
+<section class="section"><div class="section-head"><div><div class="kicker">Стоимость обслуживания</div><h2>Тарифы</h2></div><p class="lead">Комиссии и условия зависят от инструмента, объёма и частоты операций.</p></div>
+<div class="tariff"><div><h3>Тарифы на брокерское обслуживание</h3><p>Посмотрите действующие тарифы. Для крупных объёмов и нестандартных задач возможно согласование индивидуальных условий.</p></div><div class="actions"><a class="btn light" href="https://avi.capital/brokerskie-uslugi/">Брокерские тарифы ↗</a><a class="btn outline" href="https://avi.capital/tarifs/">Все тарифы ↗</a></div></div>
+</section>
+<section class="section faq"><div class="section-head"><div><div class="kicker">FAQ</div><h2>Часто задаваемые вопросы</h2></div></div>
+<details><summary>Как выбрать брокера для юридического лица?</summary><p>Сопоставьте доступные инструменты и площадки, тарифную модель, порядок отчётности, качество сопровождения и возможность интеграции операций в процессы компании.</p></details>
+<details><summary>Какие условия доступны для первичных размещений?</summary><p>Возможность участия и условия зависят от конкретного выпуска, требований организаторов и параметров клиента. Детали можно обсудить с представителем компании.</p></details>
+<details><summary>Как контролировать операции и получать отчётность?</summary><p>Формат предоставления отчётов, выписок и сверки согласуется при подключении обслуживания.</p></details>
+<details><summary>Как проходят крупные сделки?</summary><p>Параметры, порядок исполнения, расчёты и сопровождение согласуются индивидуально до совершения операции.</p></details>
+<details><summary>На каких торговых площадках доступны операции?</summary><p>Возможности зависят от инструмента и условий доступа. В числе инфраструктурных направлений — Московская биржа, СПВБ и внебиржевой рынок.</p></details>
+</section>
+<section class="contact" id="corp-contact"><div><div class="kicker">Связаться с командой</div><h2>Обсудим задачи вашей компании</h2><p>Оставьте контакты. Специалист АВИ Кэпитал свяжется с вами, чтобы уточнить параметры обслуживания и предложить подходящий формат взаимодействия.</p><p><b>+7 (495) 147-76-57</b><br>info@avi.capital</p></div><form class="form"><input placeholder="Ваше имя"><input placeholder="Компания"><input placeholder="Телефон или e-mail"><button type="button">Отправить заявку</button><div class="fine">Нажимая кнопку, вы соглашаетесь на обработку персональных данных. Поля и юридические тексты подключаются к штатной форме сайта.</div></form></section>
+</div>
+</main>
+
+<main id="private" class="pageview page personal">
+<div class="crumbs">Главная&nbsp; / &nbsp;Состоятельным клиентам&nbsp; / &nbsp;<b>Персональный брокер</b></div>
+<section class="hero">
+<div class="eyebrow">Персональное обслуживание частных инвесторов</div>
+<h1>Персональный брокер для крупных инвесторов</h1>
+<p>АВИ Кэпитал помогает частным инвесторам выстраивать стратегию работы с капиталом: от биржевых инструментов и облигаций до внебиржевых сделок и первичных размещений. Персональное сопровождение и индивидуальные условия для крупных портфелей.</p>
+<div class="actions"><a class="btn gold" href="#private-contact">Обсудить портфель</a><a class="btn outline" href="https://avi.capital/brokerskie-uslugi/">Посмотреть тарифы&nbsp; ↗</a></div>
+<div class="trust">
+<div><strong>76+ млрд ₽</strong><span>Активы клиентов компании</span></div><div><strong>4 лицензии</strong><span>Профессиональная деятельность</span></div><div><strong>ruBBB</strong><span>Рейтинг «Эксперт РА»</span></div><div><strong>1:1</strong><span>Персональный контакт с командой</span></div>
+</div>
+</section>
+<section class="section"><div class="section-head"><div><div class="kicker">Кому подходит</div><h2>Обслуживание для инвесторов с крупным капиталом</h2></div><p class="lead">Для тех, кому нужен не только торговый счёт, но и персональный подход к структуре портфеля, выбору инструментов и сопровождению операций.</p></div>
+<div class="cards">
+<div class="card"><div class="num">01 / СОХРАНЕНИЕ КАПИТАЛА</div><h3>Инвесторы с крупным портфелем</h3><p>Для которых важны диверсификация, контроль рисков и выбор инструментов под долгосрочные цели.</p></div>
+<div class="card"><div class="num">02 / РАЗВИТИЕ ПОРТФЕЛЯ</div><h3>Опытные участники рынка</h3><p>Которым нужны расширенные инвестиционные возможности и доступ к нестандартным операциям.</p></div>
+<div class="card"><div class="num">03 / ПЕРСОНАЛЬНОЕ СОПРОВОЖДЕНИЕ</div><h3>Занятые инвесторы</h3><p>Которые ценят прямой контакт со специалистом и согласованный формат взаимодействия.</p></div>
+</div>
+<p style="font-size:11px;color:#888;margin-top:16px">Минимальный размер портфеля: <b>[указать подтверждённый порог] млн ₽</b>. Не публиковать страницу с незаполненным порогом.</p>
+</section>
+<section class="section"><div class="section-head"><div><div class="kicker">Стратегии и инструменты</div><h2>Какие инвестиционные задачи решаем</h2></div><p class="lead">Подбор инструментов зависит от целей, горизонта инвестирования, требований к ликвидности и индивидуального риск-профиля.</p></div>
+<div class="task-list">
+<div class="task"><div class="n">01</div><div><h3>Облигации и долговые инструменты</h3><p>Формирование долговой части портфеля и работа с купонным доходом. <a href="https://avi.capital/">Подробнее ↗</a></p></div><div class="arrow">↗</div></div>
+<div class="task"><div class="n">02</div><div><h3>Акции и дивидендные стратегии</h3><p>Участие в потенциале фондового рынка с учётом концентрации и рыночного риска. <a href="https://avi.capital/">Подробнее ↗</a></p></div><div class="arrow">↗</div></div>
+<div class="task"><div class="n">03</div><div><h3>Первичные размещения</h3><p>Возможность рассматривать новые выпуски и согласовывать участие в размещениях. <a href="https://avi.capital/">Подробнее ↗</a></p></div><div class="arrow">↗</div></div>
+<div class="task"><div class="n">04</div><div><h3>Внебиржевые сделки и структурные решения</h3><p>Обсуждение индивидуальных параметров сделок и инструментов под конкретную инвестиционную задачу.</p></div><div class="arrow">↗</div></div>
+<div class="task"><div class="n">05</div><div><h3>РЕПО и управление ликвидностью</h3><p>Инструменты для работы с денежной частью портфеля. <a href="https://avi.capital/">Подробнее ↗</a></p></div><div class="arrow">↗</div></div>
+<div class="task"><div class="n">06</div><div><h3>Доверительное управление</h3><p>Отдельный формат управления активами при согласовании инвестиционной декларации. <a href="https://avi.capital/doveritelnoe-upravlenie-aktivami/">Подробнее ↗</a></p></div><div class="arrow">↗</div></div>
+</div></section>
+<section class="section"><div class="section-head"><div><div class="kicker">Сопровождение</div><h2>Как организовано обслуживание</h2></div><p class="lead">Персональный специалист сопровождает взаимодействие с компанией и помогает организовать решение инвестиционных задач.</p></div>
+<div class="steps"><div class="step"><b>01</b><h3>Знакомство и цели</h3><p>Обсуждаем задачи, опыт, горизонт и ожидания от обслуживания.</p></div><div class="step"><b>02</b><h3>Портфель и профиль</h3><p>Уточняем состав активов, ограничения и отношение к риску.</p></div><div class="step"><b>03</b><h3>Условия и документы</h3><p>Согласуем модель работы, тарифы и договор.</p></div><div class="step"><b>04</b><h3>Открытие счёта</h3><p>Организуем подключение и необходимые доступы.</p></div><div class="step"><b>05</b><h3>Сопровождение</h3><p>Операции, коммуникация и отчётность в согласованном формате.</p></div></div></section>
+<section class="section"><div class="section-head"><div><div class="kicker">Регуляторная информация</div><h2>Лицензии и подтверждение деятельности</h2></div><p class="lead">Профессиональная деятельность АВИ Кэпитал осуществляется на основании лицензий Банка России.</p></div>
+<div class="table-wrap"><table><thead><tr><th>Вид деятельности</th><th>Реквизиты</th><th>Документ</th></tr></thead><tbody>
+<tr><td>Брокерская</td><td>№ 045-14216-100000 от 04.06.2024</td><td><a href="https://avi.capital/liczenzii-ooo-avi-capital/">Лицензия ↗</a></td></tr>
+<tr><td>Дилерская</td><td>№ 045-14217-010000 от 04.06.2024</td><td><a href="https://avi.capital/liczenzii-ooo-avi-capital/">Лицензия ↗</a></td></tr>
+<tr><td>Депозитарная</td><td>№ 045-14218-000100 от 04.06.2024</td><td><a href="https://avi.capital/liczenzii-ooo-avi-capital/">Лицензия ↗</a></td></tr>
+<tr><td>Управление ценными бумагами</td><td>№ 045-14302-001000 от 06.08.2026</td><td><a href="https://avi.capital/liczenzii-ooo-avi-capital/">Лицензия ↗</a></td></tr>
+<tr><td>Членство / сертификаты</td><td>Заполнить после документальной проверки</td><td>Подтверждающие документы</td></tr>
+</tbody></table></div>
+<div class="quote" style="margin-top:22px"><blockquote>«Работа с крупным капиталом начинается с понимания целей инвестора и ограничений его портфеля. Набор инструментов должен быть следствием этой задачи, а не наоборот».<cite>Аналитик АВИ Кэпитал · текст для согласования</cite></blockquote></div>
+</section>
+<section class="section"><div class="section-head"><div><div class="kicker">Подход к работе</div><h2>Почему АВИ Кэпитал</h2></div><p class="lead">Персональное обслуживание и возможности независимой инвестиционной компании для решения задач состоятельного инвестора.</p></div>
+<div class="why"><div><span class="check">✦</span>Индивидуальный подход к целям и структуре капитала</div><div><span class="check">✦</span>Специализация на работе с крупными портфелями</div><div><span class="check">✦</span>Расширенные инвестиционные возможности</div><div><span class="check">✦</span>Персональное сопровождение операций</div><div><span class="check">✦</span>Возможность обсуждать нестандартные инвестиционные задачи</div><div><span class="check">✦</span>Аналитическая и технологическая поддержка</div></div>
+<div style="margin-top:28px"><h3 style="font-size:17px">Банковский брокер и независимая инвестиционная компания</h3><div class="table-wrap"><table><thead><tr><th>Критерий</th><th>Банковский брокер</th><th>Независимая инвесткомпания</th></tr></thead><tbody><tr><td>Подход</td><td>Часто часть универсальной банковской модели</td><td>Фокус на инвестиционных задачах и персональном сопровождении</td></tr><tr><td>Выбор решений</td><td>В рамках доступной продуктовой линейки</td><td>Возможность обсуждать более широкий набор инструментов</td></tr><tr><td>Крупные и нестандартные сделки</td><td>Зависят от внутренних процедур и инфраструктуры</td><td>Индивидуальное обсуждение структуры и параметров</td></tr><tr><td>Коммуникация</td><td>По стандартам обслуживания банка</td><td>Прямой контакт с персональным специалистом</td></tr></tbody></table></div><p style="font-size:10px;color:#888">Сравнение описывает возможные различия моделей обслуживания; конкретные условия зависят от организации и договора.</p></div>
+</section>
+<section class="section"><div class="section-head"><div><div class="kicker">Стоимость обслуживания</div><h2>Тарифы</h2></div><p class="lead">Условия брокерского обслуживания зависят от состава портфеля, операций и выбранных инструментов.</p></div>
+<div class="tariff"><div><h3>Тарифы для частных инвесторов</h3><p>Изучите действующие тарифы. Для крупных сделок и индивидуальных задач возможно согласование специальных условий.</p></div><div class="actions"><a class="btn light" href="https://avi.capital/brokerskie-uslugi/">Брокерские тарифы ↗</a><a class="btn outline" href="https://avi.capital/tarifs/">Все тарифы ↗</a></div></div>
+</section>
+<section class="section"><div class="section-head"><div><div class="kicker">Контроль и технологии</div><h2>Технологии и контроль инвестиций</h2></div><p class="lead">Инструменты контроля и аналитики помогают получать информацию о состоянии счёта и ходе операций.</p></div>
+<div class="table-wrap"><table><thead><tr><th>Инструмент</th><th>Возможности</th><th>Назначение</th></tr></thead><tbody><tr><td>Личный кабинет / торговая система</td><td>Доступ к информации по счёту и операциям</td><td>Контроль состояния портфеля</td></tr><tr><td>Брокерская отчётность</td><td>Отчёты и выписки по операциям</td><td>Проверка движения активов и денежных средств</td></tr><tr><td>Персональный специалист</td><td>Коммуникация по вопросам обслуживания и операций</td><td>Оперативное сопровождение</td></tr><tr><td>Аналитические инструменты и ИИ</td><td>Технологические решения компании для анализа информации и поддержки процессов</td><td>Поддержка принятия решений и операционной работы</td></tr></tbody></table></div></section>
+<section class="section faq"><div class="section-head"><div><div class="kicker">FAQ</div><h2>Часто задаваемые вопросы</h2></div></div>
+<details><summary>Можно ли передать в обслуживание уже сформированный портфель?</summary><p>Возможность и порядок перевода активов зависят от состава портфеля, инструментов и инфраструктурных ограничений. Параметры можно предварительно обсудить со специалистом.</p></details>
+<details><summary>Как выбрать брокера для крупного частного инвестора?</summary><p>Оцените доступ к нужным инструментам, тарифы, качество сопровождения, порядок отчётности и возможности работы с крупными или нестандартными сделками.</p></details>
+<details><summary>Как контролировать операции и получать отчётность?</summary><p>Формат доступа к информации, выписок и брокерских отчётов согласуется при подключении обслуживания.</p></details>
+<details><summary>Чем АВИ Кэпитал отличается от банковского брокера?</summary><p>АВИ Кэпитал — независимая инвестиционная компания. В фокусе страницы — персональное сопровождение, инвестиционные решения и возможность обсуждать индивидуальные параметры сделок.</p></details>
+<details><summary>Можно ли участвовать в первичных размещениях?</summary><p>Возможность участия зависит от условий конкретного размещения, доступности выпуска и требований организаторов.</p></details>
+</section>
+<section class="contact" id="private-contact"><div><div class="kicker">Персональная консультация</div><h2>Обсудим ваш инвестиционный портфель</h2><p>Расскажите о целях и текущих задачах. Специалист свяжется с вами, чтобы обсудить возможный формат обслуживания.</p><p><b>+7 (495) 147-76-57</b><br>info@avi.capital</p></div><form class="form"><input placeholder="Ваше имя"><input placeholder="Размер капитала / портфеля"><input placeholder="Телефон или e-mail"><button type="button">Получить консультацию</button><div class="fine">Нажимая кнопку, вы соглашаетесь на обработку персональных данных. Поля и юридические тексты подключаются к штатной форме сайта.</div></form></section>
+</div>
+</main>
+<footer class="footer"><b>АВИ КЭПИТАЛ</b><span>Макет для обсуждения структуры и визуального решения · не готовая публикационная версия</span></footer>
+</div>
+<script>
+function showPage(id,btn){document.querySelectorAll('.pageview').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.switcher button').forEach(x=>x.classList.remove('active'));btn.classList.add('active');window.scrollTo({top:0,behavior:'smooth'});}
+</script>
+</body></html>
